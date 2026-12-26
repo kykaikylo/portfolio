@@ -43,7 +43,8 @@ dialog::backdrop{background:#0008}
 @media(max-width:700px){
 :root{--u:1.25px}
 body{padding:8px 0;overflow-x:hidden}
-.frame{border-width:8px}
+.frame{display:none}
+body{border:8px solid var(--ol)}
 main{width:100%;padding:0 28px}
 header{top:16px;padding:0 12px}
 nav{height:40px;padding:0 8px}
@@ -60,7 +61,7 @@ img.box{width:100%;height:auto;aspect-ratio:174/207;max-width:280px;margin:12px 
 h1.o{line-height:1;margin-top:-8px}
 #works{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:24px}
 #works>*{flex:0 0 100%}
-#works>.card{position:relative;flex:0 0 130px}
+#works>.card{position:relative;left:auto;top:auto;flex:0 0 130px}
 .ic{white-space:nowrap}
 #experience>div.a:last-child{height:auto!important;width:100%;margin-left:8px;font-size:11px!important;padding:14px!important}
 #experience h3{font-size:13px!important}
