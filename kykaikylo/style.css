@@ -40,20 +40,35 @@ form label{display:block;color:#fff;font-style:italic;font-size:calc(8*var(--u))
 dialog{margin:auto;border:6px solid var(--ol);background:var(--bg);padding:14px;text-align:center;max-width:min(90vw,380px)}
 dialog img{width:100%}
 dialog::backdrop{background:#0008}
-@media(max-width:700px){h1.o{line-height:1;margin-top:-8px}
+@media(max-width:700px){
 :root{--u:1.25px}
-body{padding:10px 0}
+body{padding:8px 0;overflow-x:hidden}
 .frame{border-width:8px}
-main{width:auto;padding:0 24px}
-header{top:16px}
-section{height:auto!important;padding:64px 0 36px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.a,.box{position:static;width:auto;white-space:normal}
-.a br{display:none}
-.box.deco{display:none}
-img.box{width:220px;height:260px}
-.card{align-self:center;width:130px}
+main{width:100%;padding:0 28px}
+header{top:16px;padding:0 12px}
+nav{height:40px;padding:0 8px}
+nav a{font-size:12px;padding:0 11px}
+section{height:auto!important;padding:56px 0 40px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.a,.box{position:static;width:auto;max-width:100%;white-space:normal}
+.a br,.box.deco{display:none}
+#about{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:14px;padding-top:68px}
+#about>*{flex:0 0 100%}
+#about>.a:nth-child(-n+4){flex:0 0 auto}
+#about>.a:first-child{margin-right:auto}
+img.box{width:100%;height:auto;aspect-ratio:174/207;max-width:280px;margin:12px auto}
+#about>img.box{flex-basis:280px;box-shadow:-14px 14px 0 var(--ol)}
+h1.o{line-height:1;margin-top:-8px}
+#works{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:24px}
+#works>*{flex:0 0 100%}
+#works>.card{position:relative;flex:0 0 130px}
 .ic{white-space:nowrap}
-form.box{width:100%;height:auto;padding:18px}
+#experience>div.a:last-child{height:auto!important;width:100%;margin-left:8px;font-size:11px!important;padding:14px!important}
+#experience h3{font-size:13px!important}
+form.box{width:100%;height:auto;padding:20px!important}
+form label{font-size:12px;margin-top:8px}
+.field{font-size:16px;height:44px;padding:0 14px}
+textarea.field{height:120px;padding-top:10px}
+.send{height:44px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}
 }
