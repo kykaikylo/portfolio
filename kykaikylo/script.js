@@ -97,7 +97,7 @@ document.querySelectorAll('.card').forEach(b => {
 d.addEventListener('click', e => {
   if (e.target === d) d.close();
 });
-// Scroll Reveal Animations
+
 const revealTargets = document.querySelectorAll(
   '#works > *, #experience > *, #contact > *'
 );
@@ -107,13 +107,29 @@ revealTargets.forEach((el, index) => {
   el.style.transitionDelay = `${(index % 5) * 0.07}s`;
 });
 
-const observer = new IntersectionObserver((entries, obs) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('show');
-      obs.unobserve(entry.target);
+const revealVisible = () => {
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  revealTargets.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh * 0.95 && rect.bottom > 0) {
+      el.classList.add('show');
     }
   });
-}, { threshold: 0.12 });
+};
 
-revealTargets.forEach(el => observer.observe(el));
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -20px 0px', threshold: 0 });
+
+  revealTargets.forEach(el => observer.observe(el));
+}
+
+window.addEventListener('scroll', revealVisible, { passive: true });
+window.addEventListener('resize', revealVisible, { passive: true });
+requestAnimationFrame(revealVisible);
