@@ -1,4 +1,4 @@
-// --- NAV BAR (matches the liquid-glass #navGlass layout) ---
+// --- NAV BAR (liquid-glass #navGlass + active section focus) ---
 const navCenter = document.querySelector('.nav-center');
 const navTrigger = document.querySelector('.nav-trigger');
 const L = [...document.querySelectorAll('.nav-links a')];
@@ -26,19 +26,38 @@ function mark() {
   L.forEach(a => a.classList.toggle('on', a.dataset.s === cur));
 }
 
+if (navTrigger && navCenter) {
+  navTrigger.addEventListener('click', () => {
+    const isOpen = navCenter.classList.toggle('open');
+    navTrigger.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', e => {
+    if (!navCenter.contains(e.target)) {
+      navCenter.classList.remove('open');
+      navTrigger.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+addEventListener('scroll', mark, { passive: true });
+mark();
+
 // --- CONTACT FORM ---
 const form = document.querySelector('form.box');
 if (form) {
   form.onsubmit = e => {
     e.preventDefault();
-    const v = i => document.getElementById(i).value;
+    const v = i => document.getElementById(i)?.value ?? '';
+    const st = document.getElementById('st');
     location.href =
       'mailto:kykaikylo11@gmail.com?subject=' +
       encodeURIComponent('Project idea from ' + v('n')) +
       '&body=' +
       encodeURIComponent(v('m') + '\n\n' + v('n') + ' (' + v('g') + ')');
-    document.getElementById('st').textContent =
-      'Opening your email app. If nothing opens, email kykaikylo11@gmail.com.';
+    if (st) {
+      st.textContent = 'Opening your email app. If nothing opens, email kykaikylo11@gmail.com.';
+    }
   };
 }
 
@@ -75,15 +94,23 @@ document.querySelectorAll('.card').forEach(b => {
   b.addEventListener('click', () => {
     const key = b.dataset.t;
     const info = projects[key] || { title: key, desc: '', note: '', tags: [] };
+    const img = b.querySelector('img');
 
-    dImg.src = b.querySelector('img').currentSrc || b.querySelector('img').src;
-    dImg.alt = info.title;
-    dTitle.textContent = info.title;
-    dDesc.textContent = info.desc;
-    dNote.textContent = info.note;
-    dNote.style.display = info.note ? 'block' : 'none';
-    dTags.innerHTML = (info.tags || []).map(tag => `<span>${tag}</span>`).join('');
+    if (dImg && img) {
+      dImg.src = img.currentSrc || img.src;
+      dImg.alt = info.title;
+    }
+    if (dTitle) dTitle.textContent = info.title;
+    if (dDesc) dDesc.textContent = info.desc;
+    if (dNote) {
+      dNote.textContent = info.note;
+      dNote.style.display = info.note ? 'block' : 'none';
+    }
+    if (dTags) {
+      dTags.innerHTML = (info.tags || []).map(tag => `<span>${tag}</span>`).join('');
+    }
 
+    if (!d) return;
     if (typeof d.showModal === 'function') {
       d.showModal();
     } else {
