@@ -779,7 +779,7 @@ dialog.project-dialog[open]::backdrop {
     display: none;
   }
 
-  /* ABOUT ME */
+ /* ABOUT ME */
   #about {
     align-items: flex-start;
     padding-top: 76px;
@@ -787,41 +787,37 @@ dialog.project-dialog[open]::backdrop {
     gap: 0;
   }
 
-  #about .kicker,
-  #about [data-role="kicker"] {
+  /* 1. HI THERE — */
+  #about > :nth-child(3) {
     order: 1;
     width: auto !important;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
     font-size: 16px !important;
-    font-weight: 800;
-    letter-spacing: 0.02em;
+    font-weight: 700;
     margin-bottom: 4px;
   }
 
-  #about h1.o {
+  /* 2. lets think */
+  #about > :nth-child(4) {
     order: 2;
     width: 100% !important;
-    text-align: left !important;
     font-size: clamp(48px, 15.5vw, 68px) !important;
     font-weight: 300;
     line-height: 0.92;
     margin: 0;
   }
 
-  #about .o.te {
+  /* 3. creative */
+  #about > :nth-child(5) {
     order: 3;
     width: 100% !important;
-    text-align: left !important;
     font-size: clamp(48px, 15.5vw, 68px) !important;
     font-weight: 700;
     line-height: 0.92;
     margin: 0 0 26px;
   }
 
-  #about .photo,
-  #about > img.box {
+  /* 4. Portrait photo */
+  #about > :nth-child(2) {
     order: 4;
     display: block;
     width: min(74%, 270px) !important;
@@ -835,44 +831,40 @@ dialog.project-dialog[open]::backdrop {
       mobileFloat 4.2s ease-in-out 0.7s infinite;
   }
 
-  #about .handle,
-  #about a[href*="instagram"],
-  #about > .a:has(+ h2) {
+  /* 5. @kykaikylo */
+  #about > :nth-child(6) {
     order: 5;
     width: min(74%, 270px) !important;
     align-self: center;
     margin: 0 0 18px 6px;
-    text-align: left !important;
     font-size: 12px !important;
     font-weight: 700;
     color: var(--te);
   }
 
-  #about h2 {
+  /* 6. i'm ky */
+  #about > :nth-child(7) {
     order: 6;
     width: 100% !important;
-    text-align: left !important;
     font-size: 22px !important;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.15;
     margin-bottom: 8px;
   }
 
-  #about > .a:not(.kicker):not(.handle):not(h1):not(h2):not(a),
-  #about p,
-  #about .bio {
+  /* 7. Bio text */
+  #about > :nth-child(8) {
     order: 7;
     width: 100% !important;
-    text-align: left !important;
     font-size: 16px !important;
-    line-height: 1.38;
+    line-height: 1.4;
     margin-bottom: 10px;
   }
 
-  #about a[href="#works"] {
+  /* 8. see my works -> */
+  #about > :nth-child(9) {
     order: 8;
     width: auto !important;
-    text-align: left !important;
     font-size: 13px !important;
     font-weight: 700;
     color: #000;
