@@ -920,3 +920,11 @@ dialog.project-dialog[open]::backdrop {
     transform: translateY(-5px);
   }
 }
+
+@media (max-width: 700px) {
+  #experience,
+  #experience *,
+  .nav-links a[data-s="experience"] {
+    display: none !important;
+  }
+}
