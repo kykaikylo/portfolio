@@ -1180,3 +1180,139 @@ dialog.project-dialog[open]::backdrop {
     color: #000;
   }
 }
+
+/* =========================================
+   MATCH MOCKUP (mobile)
+   --m = 1px of the 526px-wide mockup
+========================================= */
+@media (max-width: 700px) {
+  :root { --m: calc(min(100vw, 526px) / 526); }
+
+  body {
+    border-top: 6px solid var(--ol);
+    border-bottom: 6px solid var(--ol);
+  }
+
+  /* Nav */
+  header { top: calc(23 * var(--m)); padding: 0 calc(19 * var(--m)); }
+  .nav-glass { min-height: calc(51 * var(--m)); }
+  .nav-brand { font-size: calc(20 * var(--m)); }
+
+  /* About */
+  #about { padding-top: calc(100 * var(--m)); }
+
+  #about .kicker,
+  #about [data-role="kicker"] { font-size: calc(29 * var(--m)) !important; }
+
+  #about h1.o,
+  #about .o.te {
+    font-size: calc(96 * var(--m)) !important;
+    line-height: 0.72;
+    white-space: nowrap;
+  }
+  #about h1.o { margin-top: calc(10 * var(--m)); }
+  #about .o.te { margin-bottom: calc(52 * var(--m)); }
+
+  #about .photo,
+  #about > img.box {
+    width: calc(344 * var(--m)) !important;
+    aspect-ratio: 344 / 417;
+    margin: 0;
+    box-shadow: calc(-16 * var(--m)) calc(18 * var(--m)) 0 calc(-10 * var(--m)) var(--ol);
+  }
+
+  #about .handle,
+  #about a[href*="instagram"],
+  #about > .a:has(+ h2) {
+    width: calc(344 * var(--m)) !important;
+    margin: calc(10 * var(--m)) 0 calc(38 * var(--m));
+    font-size: max(11px, calc(14 * var(--m))) !important;
+  }
+
+  #about h2 { font-size: calc(29 * var(--m)) !important; }
+
+  #about p,
+  #about .bio {
+    font-size: calc(21 * var(--m)) !important;
+    line-height: 1.48;
+    letter-spacing: 0.03em;
+  }
+
+  #about a[href="#works"] { font-size: max(11px, calc(14 * var(--m))) !important; }
+
+  /* My works */
+  #works { gap: calc(56 * var(--m)); }
+
+  #works h2,
+  #works .te {
+    font-size: calc(28 * var(--m)) !important;
+    margin-bottom: calc(-48 * var(--m));
+  }
+
+  #works .subtitle,
+  #works > .i {
+    max-width: calc(420 * var(--m)) !important;
+    font-size: max(11px, calc(14 * var(--m))) !important;
+    line-height: 1.9;
+  }
+
+  #works .card {
+    width: calc(218 * var(--m)) !important;
+    margin: 0 auto;
+  }
+
+  #works .card i {
+    left: calc(-12 * var(--m)) !important;
+    top: calc(47 * var(--m)) !important;
+    width: calc(215 * var(--m)) !important;
+    height: calc(224 * var(--m)) !important;
+  }
+
+  #works .card b {
+    margin: calc(24 * var(--m)) 0 0 calc(-11 * var(--m));
+    font-size: calc(21 * var(--m)) !important;
+  }
+
+  #works p,
+  #works .more {
+    max-width: calc(400 * var(--m)) !important;
+    font-size: max(11px, calc(14 * var(--m))) !important;
+    line-height: 1.9;
+    margin-top: calc(-8 * var(--m));
+  }
+
+  #works a[href="#contact"] {
+    font-size: calc(17 * var(--m)) !important;
+    font-style: italic;
+    margin-top: calc(-50 * var(--m));
+  }
+
+  /* Connect with me */
+  #contact { gap: calc(16 * var(--m)); }
+
+  #contact h2,
+  #contact .te { font-size: calc(26 * var(--m)) !important; }
+
+  #contact p,
+  #contact .i {
+    max-width: calc(490 * var(--m)) !important;
+    font-size: max(11px, calc(14 * var(--m))) !important;
+    line-height: 1.9;
+    margin-bottom: calc(14 * var(--m));
+  }
+
+  #contact .ic {
+    align-self: flex-start;
+    width: auto !important;
+    margin-left: calc(67 * var(--m) - 26px);
+    gap: calc(27 * var(--m));
+    padding: 0;
+    font-size: calc(21 * var(--m)) !important;
+  }
+
+  #contact .ic img {
+    width: calc(40 * var(--m)) !important;
+    height: calc(40 * var(--m)) !important;
+    flex-basis: calc(40 * var(--m));
+  }
+}
