@@ -1,50 +1,54 @@
-const nav = document.querySelector('nav'),
-  L = [...nav.children],
-  S = [...document.querySelectorAll('section')];
-let t, cur = 'about';
+// --- NAV BAR (matches the liquid-glass #navGlass layout) ---
+const navCenter = document.querySelector('.nav-center');
+const navTrigger = document.querySelector('.nav-trigger');
+const L = [...document.querySelectorAll('.nav-links a')];
+const S = [...document.querySelectorAll('section')];
+let cur = 'about';
 
 function mark() {
   let id = 'about';
   S.forEach(s => {
-    if (s.getBoundingClientRect().top < innerHeight * .4) id = s.id;
+    if (s.getBoundingClientRect().top < innerHeight * 0.4) id = s.id;
   });
   if (innerHeight + scrollY >= document.body.scrollHeight - 4) id = 'contact';
   cur = id;
-  paint();
+  L.forEach(a => a.classList.toggle('on', a.dataset.s === cur));
 }
 
-function paint() {
-  const idle = nav.classList.contains('idle');
-  L.forEach(a => {
-    const x = a.dataset.s === 'experience';
-    if (x) a.hidden = !(idle && cur === 'experience');
-    a.classList.toggle('on', a.dataset.s === (cur === 'experience' && !idle ? 'about' : cur));
+if (navTrigger && navCenter) {
+  navTrigger.addEventListener('click', () => {
+    const isOpen = navCenter.classList.toggle('open');
+    navTrigger.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', e => {
+    if (!navCenter.contains(e.target)) {
+      navCenter.classList.remove('open');
+      navTrigger.setAttribute('aria-expanded', 'false');
+    }
   });
 }
 
-function wake() {
-  nav.classList.remove('idle');
-  paint();
-  clearTimeout(t);
-  t = setTimeout(() => {
-    if (nav.matches(':hover') || nav.querySelector(':focus-visible')) return wake();
-    nav.classList.add('idle');
-    paint();
-  }, 2500);
+addEventListener('scroll', mark, { passive: true });
+mark();
+
+// --- CONTACT FORM ---
+const form = document.querySelector('form.box');
+if (form) {
+  form.onsubmit = e => {
+    e.preventDefault();
+    const v = i => document.getElementById(i).value;
+    location.href =
+      'mailto:kykaikylo11@gmail.com?subject=' +
+      encodeURIComponent('Project idea from ' + v('n')) +
+      '&body=' +
+      encodeURIComponent(v('m') + '\n\n' + v('n') + ' (' + v('g') + ')');
+    document.getElementById('st').textContent =
+      'Opening your email app. If nothing opens, email kykaikylo11@gmail.com.';
+  };
 }
 
-['mousemove', 'touchstart', 'keydown', 'focusin'].forEach(e => addEventListener(e, wake, { passive: true }));
-addEventListener('scroll', () => { mark(); wake(); }, { passive: true });
-mark();
-wake();
-
-document.querySelector('form.box').onsubmit = e => {
-  e.preventDefault();
-  const v = i => document.getElementById(i).value;
-  location.href = 'mailto:kykaikylo11@gmail.com?subject=' + encodeURIComponent('Project idea from ' + v('n')) + '&body=' + encodeURIComponent(v('m') + '\n\n' + v('n') + ' (' + v('g') + ')');
-  document.getElementById('st').textContent = 'Opening your email app. If nothing opens, email kykaikylo11@gmail.com.';
-};
-
+// --- PROJECT MODAL ---
 const projects = {
   "Ecotures": {
     title: "ECOtures",
@@ -52,7 +56,7 @@ const projects = {
     note: "Ranked 5th out of 10 finalist",
     tags: ["Pixel Art", "Godot", "Game Dev"]
   },
-  "Kalye:": {
+  "Kalye": {
     title: "Kalye: Traditional Filipino Street Games",
     desc: "Kalye: Traditional Filipino Street Games is a 3D multiplayer game developed in Unity, featuring interactive environments and real-time multiplayer gameplay featuring traditional Filipino Street Games. It is developed as an entry for the DOST National Science, Technology, and Innovation Week.",
     note: "",
@@ -94,10 +98,13 @@ document.querySelectorAll('.card').forEach(b => {
   });
 });
 
-d.addEventListener('click', e => {
-  if (e.target === d) d.close();
-});
+if (d) {
+  d.addEventListener('click', e => {
+    if (e.target === d) d.close();
+  });
+}
 
+// --- SCROLL REVEAL ---
 const revealTargets = document.querySelectorAll(
   '#works > *, #experience > *, #contact > *'
 );

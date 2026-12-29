@@ -12,13 +12,25 @@
   <div class="frame"></div>
 
   <header>
-    <nav aria-label="Sections">
-      <a href="#works" data-s="works">my works</a>
-      <a href="#experience" data-s="about" class="on">about me</a>
-      <a href="#experience" data-s="experience" hidden>my experience</a>
-      <a href="#contact" data-s="contact">contact me</a>
-    </nav>
-  </header>
+  <div class="nav-glass" id="navGlass">
+    <a href="#about" class="nav-brand">kykaikylo</a>
+
+    <div class="nav-center" aria-label="Sections">
+      <button type="button" class="nav-trigger" aria-expanded="false">profile</button>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#works" data-s="works">my works</a>
+        <a href="#about" data-s="about" class="on">about me</a>
+        <a href="#contact" data-s="contact">contact me</a>
+      </nav>
+    </div>
+
+    <div class="nav-socials">
+      <a href="https://instagram.com/kykaikylo" target="_blank" rel="noopener">ig</a>
+      <a href="https://web.facebook.com/carlkylo.torres" target="_blank" rel="noopener">fb</a>
+      <a href="https://t.me/kykaikyloooo" target="_blank" rel="noopener">tg</a>
+    </div>
+  </div>
+</header>
 
   <main>
     <section id="about" style="height:calc(468*var(--u))">

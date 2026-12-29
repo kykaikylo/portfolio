@@ -6,7 +6,9 @@
   color-scheme: light;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -182,6 +184,7 @@ nav.idle a.on {
   width: calc(101 * var(--u));
   height: calc(106 * var(--u));
   background: var(--ol);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card img {
@@ -189,11 +192,17 @@ nav.idle a.on {
   display: block;
   width: calc(103 * var(--u));
   height: calc(122 * var(--u));
-  transition: transform 0.2s;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease;
 }
 
 .card:hover img {
-  transform: translate(3px, -3px);
+  transform: translate(5px, -6px);
+  box-shadow: -6px 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.card:hover i {
+  transform: translate(-3px, 3px);
 }
 
 .card b {
@@ -208,6 +217,12 @@ nav.idle a.on {
   display: flex;
   align-items: center;
   gap: calc(12 * var(--u));
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.ic:hover {
+  transform: translateX(6px);
+  color: var(--te);
 }
 
 .ic img {
@@ -215,6 +230,11 @@ nav.idle a.on {
   height: calc(19 * var(--u));
   border-radius: 50%;
   mix-blend-mode: multiply;
+  transition: transform 0.25s ease;
+}
+
+.ic:hover img {
+  transform: scale(1.12);
 }
 
 .field {
@@ -247,10 +267,28 @@ form label {
   font-weight: 600;
   height: calc(24 * var(--u));
   margin-top: calc(12 * var(--u));
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.send:hover {
+  background: var(--te);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.send:active {
+  transform: translateY(0);
 }
 
 /* Project Modal */
-dialog.project-dialog {
+dialog.project-dialog:not([open]) {
+  display: none;
+}
+
+dialog.project-dialog[open] {
+  display: block;
+  position: fixed;
+  inset: 0;
   margin: auto;
   border: 4px solid var(--ol);
   border-radius: 4px;
@@ -258,13 +296,17 @@ dialog.project-dialog {
   padding: 28px 32px;
   max-width: min(92vw, 680px);
   width: 100%;
+  max-height: 90vh;
+  overflow: auto;
   color: #000;
   text-align: left;
-  position: fixed;
+  z-index: 20;
+  animation: modalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-dialog.project-dialog::backdrop {
+dialog.project-dialog[open]::backdrop {
   background: rgba(0, 0, 0, 0.55);
+  animation: backdropFade 0.25s ease both;
 }
 
 .dialog-close-form {
@@ -301,8 +343,9 @@ dialog.project-dialog::backdrop {
 }
 
 .dialog-text h3 {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
+  color: var(--te);
   margin-bottom: 10px;
   line-height: 1.3;
 }
@@ -317,6 +360,97 @@ dialog.project-dialog::backdrop {
   font-style: italic;
   font-weight: 600;
   margin-top: 6px;
+}
+
+.dialog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.dialog-tags span {
+  background: var(--ol);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 99px;
+}
+
+/* Fancy Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes photoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#about .a,
+#about .box.deco,
+#about .photo {
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#about h1.o { animation-delay: 0.1s; }
+#about .o.te { animation-delay: 0.2s; }
+#about .box.deco { animation-delay: 0.15s; }
+#about .photo {
+  animation:
+    fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both,
+    photoFloat 4.5s ease-in-out 0.9s infinite;
+}
+#about h2 { animation-delay: 0.25s; }
+#about a[href="#works"] { animation-delay: 0.35s; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#experience > div.a:last-child {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#experience > div.a:last-child:hover {
+  transform: translate(3px, -3px);
+  box-shadow: calc(-15 * var(--u)) calc(9 * var(--u)) 0 #542400;
 }
 
 @media (max-width: 700px) {
@@ -474,31 +608,9 @@ dialog.project-dialog::backdrop {
     height: 44px;
   }
 
-  dialog.project-dialog {
+  dialog.project-dialog[open] {
     padding: 24px 20px;
   }
-
-dialog.project-dialog:not([open]) {
-  display: none;
-}
-
-dialog.project-dialog[open] {
-  display: block;
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  border: 4px solid var(--ol);
-  border-radius: 4px;
-  background: var(--bg);
-  padding: 28px 32px;
-  max-width: min(92vw, 680px);
-  width: 100%;
-  max-height: 90vh;
-  overflow: auto;
-  color: #000;
-  text-align: left;
-  z-index: 20;
-}
 
   .dialog-body {
     grid-template-columns: 1fr;
@@ -511,175 +623,17 @@ dialog.project-dialog[open] {
   }
 }
 
-.dialog-text h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--te);
-  margin-bottom: 10px;
-  line-height: 1.3;
-}
-
-.dialog-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.dialog-tags span {
-  background: var(--ol);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 5px 14px;
-  border-radius: 99px;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
-}
 
-/* =========================================
-   FANCY ANIMATIONS
-========================================= */
-
-/* 1. Hero Load-In Keyframes */
-@keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes photoFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes modalPop {
-  from {
-    opacity: 0;
-    transform: scale(0.92) translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes backdropFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Staggered Hero Entrance */
-#about .a,
-#about .box.deco,
-#about .photo {
-  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-#about h1.o { animation-delay: 0.1s; }
-#about .o.te { animation-delay: 0.2s; }
-#about .box.deco { animation-delay: 0.15s; }
-#about .photo {
-  animation:
-    fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both,
-    photoFloat 4.5s ease-in-out 0.9s infinite;
-}
-#about h2 { animation-delay: 0.25s; }
-#about a[href="#works"] { animation-delay: 0.35s; }
-
-/* 2. Scroll Reveal Helper */
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* 3. Enhanced Project Cards Hover */
-.card img {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.3s ease;
-}
-
-.card i {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.card:hover img {
-  transform: translate(5px, -6px);
-  box-shadow: -6px 8px 18px rgba(0, 0, 0, 0.18);
-}
-
-.card:hover i {
-  transform: translate(-3px, 3px);
-}
-
-/* 4. Experience Card Hover */
-#experience > div.a:last-child {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-#experience > div.a:last-child:hover {
-  transform: translate(3px, -3px);
-  box-shadow: calc(-15 * var(--u)) calc(9 * var(--u)) 0 #542400;
-}
-
-/* 5. Contact Links & Send Button */
-.ic {
-  transition: transform 0.25s ease, color 0.25s ease;
-}
-
-.ic:hover {
-  transform: translateX(6px);
-  color: var(--te);
-}
-
-.ic img {
-  transition: transform 0.25s ease;
-}
-
-.ic:hover img {
-  transform: scale(1.12);
-}
-
-.send {
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
-}
-
-.send:hover {
-  background: var(--te);
-  color: #fff;
-  transform: translateY(-2px);
-}
-
-.send:active {
-  transform: translateY(0);
-}
-
-/* 6. Smooth Dialog Pop-In */
-dialog.project-dialog[open] {
-  animation: modalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-dialog.project-dialog[open]::backdrop {
-  animation: backdropFade 0.25s ease both;
 }
