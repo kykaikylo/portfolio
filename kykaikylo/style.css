@@ -984,3 +984,94 @@ dialog.project-dialog[open]::backdrop {
   #contact #st {
     display: none !important;
   }
+
+  /* MY WORKS (mobile) */
+  #works {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+    padding: 40px 0 36px;
+  }
+
+  #works h2,
+  #works .te {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 24px !important;
+    font-weight: 700;
+    color: var(--te);
+    line-height: 1.2;
+    margin-bottom: -14px;
+  }
+
+  #works .subtitle,
+  #works > .i {
+    width: 100% !important;
+    max-width: 310px !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    line-height: 1.5;
+  }
+
+  #works .card {
+    position: relative !important;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: min(72%, 230px) !important;
+    margin: 6px auto;
+    padding: 0;
+  }
+
+  #works .card i {
+    position: absolute !important;
+    left: -10px !important;
+    top: 28px !important;
+    width: calc(100% - 4px) !important;
+    height: calc(100% - 54px) !important;
+    background: var(--ol);
+    z-index: 0;
+  }
+
+  #works .card img {
+    position: relative;
+    z-index: 1;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 103 / 122;
+    object-fit: cover;
+    display: block;
+  }
+
+  #works .card b {
+    position: relative;
+    z-index: 1;
+    margin: 12px 0 0 -10px;
+    font-size: 14px !important;
+    font-weight: 700;
+    text-align: left;
+    color: #000;
+  }
+
+  /* Bottom note & "contact me ->" link */
+  #works p,
+  #works .more {
+    width: 100% !important;
+    max-width: 300px !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    font-style: italic;
+    line-height: 1.55;
+    margin-top: 4px;
+  }
+
+  #works a[href="#contact"] {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 12.5px !important;
+    font-weight: 700;
+    color: #000;
+    margin-top: -14px;
+  }
