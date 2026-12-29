@@ -686,34 +686,31 @@ dialog.project-dialog[open]::backdrop {
     align-items: center;
   }
 
-  .nav-trigger {
+.nav-trigger {
     position: relative;
-    z-index: 2;
+    z-index: 3;
+    flex-shrink: 0;
     opacity: 1;
     pointer-events: auto;
     font-style: normal;
     text-decoration: none;
     font-size: 16px;
-    padding: 4px 6px;
+    padding: 4px 8px;
     transition: transform 0.22s ease, opacity 0.2s ease;
   }
 
-  .nav-trigger:active {
-    transform: scale(0.9);
-  }
-
-  .nav-glass:not(.menu-open) .nav-links {
+  .nav-glass:not(.menu-open):not(.open) .nav-links {
     display: none;
   }
 
-  .nav-glass.menu-open .nav-brand {
+  .nav-glass:is(.menu-open, .open) .nav-brand {
     opacity: 0;
     transform: translateX(-10px);
     pointer-events: none;
     position: absolute;
   }
 
-  .nav-glass.menu-open .nav-center {
+  .nav-glass:is(.menu-open, .open) .nav-center {
     position: static;
     transform: none;
     width: 100%;
@@ -722,7 +719,7 @@ dialog.project-dialog[open]::backdrop {
     padding-right: 4px;
   }
 
-  .nav-glass.menu-open .nav-links {
+  .nav-glass:is(.menu-open, .open) .nav-links {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -731,7 +728,7 @@ dialog.project-dialog[open]::backdrop {
     pointer-events: auto;
   }
 
-  .nav-glass.menu-open .nav-links a {
+  .nav-glass:is(.menu-open, .open) .nav-links a {
     opacity: 1;
     transform: none !important;
     margin: 0 !important;
@@ -741,8 +738,17 @@ dialog.project-dialog[open]::backdrop {
     animation: navLinkIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .nav-glass.menu-open .nav-links a:nth-child(2) { animation-delay: 0.05s; }
-  .nav-glass.menu-open .nav-links a:nth-child(3) { animation-delay: 0.1s; }
+  .nav-glass:is(.menu-open, .open) .nav-links a::after {
+    display: none;
+  }
+
+  .nav-glass:is(.menu-open, .open) .nav-links a.on {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .nav-glass:is(.menu-open, .open) .nav-links a:nth-child(2) { animation-delay: 0.05s; }
+  .nav-glass:is(.menu-open, .open) .nav-links a:nth-child(3) { animation-delay: 0.1s; }
 
   /* Hide Experience on phones */
   #experience,
