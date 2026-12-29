@@ -928,3 +928,59 @@ dialog.project-dialog[open]::backdrop {
     display: none !important;
   }
 }
+
+/* CONNECT WITH ME (mobile) */
+  #contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 36px 0 48px;
+  }
+
+  #contact h2,
+  #contact .te {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 24px !important;
+    font-weight: 700;
+    color: var(--te);
+    line-height: 1.2;
+  }
+
+  #contact p,
+  #contact .i {
+    width: 100% !important;
+    max-width: 310px !important;
+    text-align: center !important;
+    font-size: 12px !important;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+
+  #contact .ic {
+    width: min(100%, 280px) !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    font-size: 15px !important;
+    font-weight: 400;
+    color: #000;
+    white-space: nowrap;
+    padding: 2px 0;
+  }
+
+  #contact .ic img {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+  }
+
+  /* Hide desktop contact form on mobile */
+  #contact form.box,
+  #contact #st {
+    display: none !important;
+  }
