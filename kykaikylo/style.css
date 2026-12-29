@@ -661,7 +661,8 @@ dialog.project-dialog[open]::backdrop {
     padding: 0 18px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 10px;
     transition: border-radius 0.28s ease, background 0.28s ease;
   }
 
@@ -670,6 +671,8 @@ dialog.project-dialog[open]::backdrop {
   }
 
   .nav-brand {
+    flex: 1;
+    text-align: center;
     color: #fff;
     font-size: clamp(14px, calc(18 * var(--m)), 20px);
     font-weight: 700;
@@ -677,16 +680,16 @@ dialog.project-dialog[open]::backdrop {
   }
 
   .nav-center {
-    position: absolute;
-    right: 26px;
-    top: 50%;
-    transform: translateY(-50%);
+    position: static;
+    transform: none;
     min-width: 0;
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
+    justify-content: flex-end;
   }
 
-.nav-trigger {
+  .nav-trigger {
     position: relative;
     z-index: 3;
     flex-shrink: 0;
@@ -699,24 +702,24 @@ dialog.project-dialog[open]::backdrop {
     transition: transform 0.22s ease, opacity 0.2s ease;
   }
 
+  .nav-trigger:active {
+    transform: scale(0.9);
+  }
+
   .nav-glass:not(.menu-open):not(.open) .nav-links {
     display: none;
   }
 
+  /* Open state: hide kykaikylo, show about me / my works / contact me */
   .nav-glass:is(.menu-open, .open) .nav-brand {
-    opacity: 0;
-    transform: translateX(-10px);
-    pointer-events: none;
-    position: absolute;
+    display: none;
   }
 
   .nav-glass:is(.menu-open, .open) .nav-center {
-    position: static;
-    transform: none;
+    flex: 1;
     width: 100%;
     justify-content: space-between;
     gap: 8px;
-    padding-right: 4px;
   }
 
   .nav-glass:is(.menu-open, .open) .nav-links {
@@ -785,9 +788,10 @@ dialog.project-dialog[open]::backdrop {
     display: none;
   }
 
- /* ABOUT ME */
+  /* ABOUT ME */
   #about {
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     padding-top: 76px;
     padding-bottom: 32px;
     gap: 0;
@@ -796,30 +800,36 @@ dialog.project-dialog[open]::backdrop {
   /* 1. HI THERE — */
   #about > :nth-child(3) {
     order: 1;
-    width: auto !important;
+    width: 100% !important;
+    text-align: center !important;
     font-size: 16px !important;
     font-weight: 700;
     margin-bottom: 4px;
+    animation: mobileFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   /* 2. lets think */
   #about > :nth-child(4) {
     order: 2;
     width: 100% !important;
+    text-align: center !important;
     font-size: clamp(48px, 15.5vw, 68px) !important;
     font-weight: 300;
     line-height: 0.92;
     margin: 0;
+    animation: mobileFadeUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
   }
 
   /* 3. creative */
   #about > :nth-child(5) {
     order: 3;
     width: 100% !important;
+    text-align: center !important;
     font-size: clamp(48px, 15.5vw, 68px) !important;
     font-weight: 700;
     line-height: 0.92;
     margin: 0 0 26px;
+    animation: mobileFadeUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
   }
 
   /* 4. Portrait photo */
@@ -833,8 +843,8 @@ dialog.project-dialog[open]::backdrop {
     margin: 0 0 8px 6px;
     box-shadow: -8px 8px 0 var(--ol);
     animation:
-      mobileFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both,
-      mobileFloat 4.2s ease-in-out 0.7s infinite;
+      mobileFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both,
+      mobileFloat 4.2s ease-in-out 0.85s infinite;
   }
 
   /* 5. @kykaikylo */
@@ -846,34 +856,54 @@ dialog.project-dialog[open]::backdrop {
     font-size: 12px !important;
     font-weight: 700;
     color: var(--te);
+    animation: mobileFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
   }
 
   /* 6. i'm ky */
   #about > :nth-child(7) {
     order: 6;
     width: 100% !important;
+    text-align: left;
     font-size: 22px !important;
     font-weight: 700;
     line-height: 1.15;
     margin-bottom: 8px;
+    animation: mobileFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
   }
 
   /* 7. Bio text */
   #about > :nth-child(8) {
     order: 7;
     width: 100% !important;
+    text-align: left;
     font-size: 16px !important;
     line-height: 1.4;
     margin-bottom: 10px;
+    animation: mobileFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
   }
 
   /* 8. see my works -> */
   #about > :nth-child(9) {
     order: 8;
+    align-self: flex-start;
     width: auto !important;
     font-size: 13px !important;
     font-weight: 700;
     color: #000;
+    animation: mobileFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+  }
+
+  /* Mobile scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.show {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   /* MY WORKS */
