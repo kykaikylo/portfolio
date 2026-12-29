@@ -673,6 +673,7 @@ dialog.project-dialog[open]::backdrop {
   .nav-brand {
     flex: 1;
     text-align: center;
+    padding-left: 32px;
     color: #fff;
     font-size: clamp(14px, calc(18 * var(--m)), 20px);
     font-weight: 700;
@@ -689,15 +690,17 @@ dialog.project-dialog[open]::backdrop {
     justify-content: flex-end;
   }
 
+  .nav-center:is(:hover, :focus-within, .open) .nav-trigger,
   .nav-trigger {
     position: relative;
     z-index: 3;
     flex-shrink: 0;
-    opacity: 1;
-    pointer-events: auto;
+    opacity: 1 !important;
+    pointer-events: auto !important;
     font-style: normal;
     text-decoration: none;
     font-size: 16px;
+    color: #fff;
     padding: 4px 8px;
     transition: transform 0.22s ease, opacity 0.2s ease;
   }
@@ -706,33 +709,33 @@ dialog.project-dialog[open]::backdrop {
     transform: scale(0.9);
   }
 
-  .nav-glass:not(.menu-open):not(.open) .nav-links {
-    display: none;
+  .nav-glass:not(.menu-open) .nav-links {
+    display: none !important;
   }
 
   /* Open state: hide kykaikylo, show about me / my works / contact me */
-  .nav-glass:is(.menu-open, .open) .nav-brand {
-    display: none;
+  .nav-glass.menu-open .nav-brand {
+    display: none !important;
   }
 
-  .nav-glass:is(.menu-open, .open) .nav-center {
+  .nav-glass.menu-open .nav-center {
     flex: 1;
     width: 100%;
     justify-content: space-between;
     gap: 8px;
   }
 
-  .nav-glass:is(.menu-open, .open) .nav-links {
-    display: flex;
+  .nav-glass.menu-open .nav-links {
+    display: flex !important;
     align-items: center;
     justify-content: center;
     gap: 14px;
     flex: 1;
-    pointer-events: auto;
+    pointer-events: auto !important;
   }
 
-  .nav-glass:is(.menu-open, .open) .nav-links a {
-    opacity: 1;
+  .nav-glass.menu-open .nav-links a {
+    opacity: 1 !important;
     transform: none !important;
     margin: 0 !important;
     font-size: 12.5px;
@@ -741,22 +744,25 @@ dialog.project-dialog[open]::backdrop {
     animation: navLinkIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .nav-glass:is(.menu-open, .open) .nav-links a::after {
+  .nav-glass.menu-open .nav-links a[data-s="experience"] {
+    display: none !important;
+  }
+
+  .nav-glass.menu-open .nav-links a::after {
     display: none;
   }
 
-  .nav-glass:is(.menu-open, .open) .nav-links a.on {
+  .nav-glass.menu-open .nav-links a.on {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
-  .nav-glass:is(.menu-open, .open) .nav-links a:nth-child(2) { animation-delay: 0.05s; }
-  .nav-glass:is(.menu-open, .open) .nav-links a:nth-child(3) { animation-delay: 0.1s; }
+  .nav-glass.menu-open .nav-links a:nth-child(2) { animation-delay: 0.05s; }
+  .nav-glass.menu-open .nav-links a:nth-child(3) { animation-delay: 0.1s; }
 
-  /* Hide Experience on phones */
+  /* Hide Experience section on phones */
   #experience,
-  #experience *,
-  .nav-links a[data-s="experience"] {
+  #experience * {
     display: none !important;
   }
 
@@ -891,19 +897,6 @@ dialog.project-dialog[open]::backdrop {
     font-weight: 700;
     color: #000;
     animation: mobileFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
-  }
-
-  /* Mobile scroll reveal */
-  .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .reveal.show {
-    opacity: 1;
-    transform: translateY(0);
   }
 
   /* MY WORKS */
