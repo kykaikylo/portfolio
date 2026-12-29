@@ -541,3 +541,145 @@ dialog.project-dialog[open] {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================
+   FANCY ANIMATIONS
+========================================= */
+
+/* 1. Hero Load-In Keyframes */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes photoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Staggered Hero Entrance */
+#about .a,
+#about .box.deco,
+#about .photo {
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#about h1.o { animation-delay: 0.1s; }
+#about .o.te { animation-delay: 0.2s; }
+#about .box.deco { animation-delay: 0.15s; }
+#about .photo {
+  animation:
+    fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both,
+    photoFloat 4.5s ease-in-out 0.9s infinite;
+}
+#about h2 { animation-delay: 0.25s; }
+#about a[href="#works"] { animation-delay: 0.35s; }
+
+/* 2. Scroll Reveal Helper */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 3. Enhanced Project Cards Hover */
+.card img {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease;
+}
+
+.card i {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover img {
+  transform: translate(5px, -6px);
+  box-shadow: -6px 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.card:hover i {
+  transform: translate(-3px, 3px);
+}
+
+/* 4. Experience Card Hover */
+#experience > div.a:last-child {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#experience > div.a:last-child:hover {
+  transform: translate(3px, -3px);
+  box-shadow: calc(-15 * var(--u)) calc(9 * var(--u)) 0 #542400;
+}
+
+/* 5. Contact Links & Send Button */
+.ic {
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.ic:hover {
+  transform: translateX(6px);
+  color: var(--te);
+}
+
+.ic img {
+  transition: transform 0.25s ease;
+}
+
+.ic:hover img {
+  transform: scale(1.12);
+}
+
+.send {
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.send:hover {
+  background: var(--te);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.send:active {
+  transform: translateY(0);
+}
+
+/* 6. Smooth Dialog Pop-In */
+dialog.project-dialog[open] {
+  animation: modalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+dialog.project-dialog[open]::backdrop {
+  animation: backdropFade 0.25s ease both;
+}

@@ -97,3 +97,23 @@ document.querySelectorAll('.card').forEach(b => {
 d.addEventListener('click', e => {
   if (e.target === d) d.close();
 });
+// Scroll Reveal Animations
+const revealTargets = document.querySelectorAll(
+  '#works > *, #experience > *, #contact > *'
+);
+
+revealTargets.forEach((el, index) => {
+  el.classList.add('reveal');
+  el.style.transitionDelay = `${(index % 5) * 0.07}s`;
+});
+
+const observer = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+revealTargets.forEach(el => observer.observe(el));
