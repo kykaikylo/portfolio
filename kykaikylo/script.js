@@ -34,8 +34,7 @@ function mark() {
     }
   }
 
-  const docHeight = document.documentElement.scrollHeight;
-  if (window.innerHeight + window.scrollY >= docHeight - 4) {
+  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
     id = 'contact';
   }
 
