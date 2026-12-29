@@ -15,9 +15,17 @@ const labels = {
   contact: 'contact me'
 };
 
+const isMobile = () => window.innerWidth <= 700 || mobileMq.matches;
+
+function closeMenus() {
+  navGlass?.classList.remove('menu-open');
+  navCenter?.classList.remove('open');
+  navTrigger?.setAttribute('aria-expanded', 'false');
+}
+
 function syncNavTrigger() {
   if (!navTrigger) return;
-  if (mobileMq.matches) {
+  if (isMobile()) {
     navTrigger.textContent = navGlass?.classList.contains('menu-open') ? '✕' : '☰';
   } else {
     navTrigger.textContent = labels[cur] || 'profile';
@@ -34,7 +42,8 @@ function mark() {
     }
   }
 
-  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+  const docHeight = document.documentElement.scrollHeight;
+  if (window.innerHeight + window.scrollY >= docHeight - 4) {
     id = 'contact';
   }
 
@@ -48,7 +57,7 @@ if (navTrigger) {
     e.preventDefault();
     e.stopPropagation();
 
-    if (mobileMq.matches && navGlass) {
+    if (isMobile() && navGlass) {
       const open = navGlass.classList.toggle('menu-open');
       navTrigger.setAttribute('aria-expanded', String(open));
       syncNavTrigger();
@@ -62,41 +71,34 @@ if (navTrigger) {
   });
 }
 
-navGlass?.querySelectorAll('.nav-links a').forEach(link => {
+navLinks.forEach(link => {
   link.addEventListener('click', () => {
-    navGlass.classList.remove('menu-open');
-    navCenter?.classList.remove('open');
-    navTrigger?.setAttribute('aria-expanded', 'false');
+    closeMenus();
     syncNavTrigger();
   });
 });
 
 document.addEventListener('click', e => {
   if (navGlass && !navGlass.contains(e.target)) {
-    navGlass.classList.remove('menu-open');
-    navCenter?.classList.remove('open');
-    navTrigger?.setAttribute('aria-expanded', 'false');
+    closeMenus();
     syncNavTrigger();
   }
 });
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    navGlass?.classList.remove('menu-open');
-    navCenter?.classList.remove('open');
-    navTrigger?.setAttribute('aria-expanded', 'false');
+    closeMenus();
     syncNavTrigger();
   }
 });
 
 mobileMq.addEventListener('change', () => {
-  navGlass?.classList.remove('menu-open');
-  navCenter?.classList.remove('open');
-  navTrigger?.setAttribute('aria-expanded', 'false');
+  closeMenus();
   syncNavTrigger();
 });
 
 window.addEventListener('scroll', mark, { passive: true });
+window.addEventListener('resize', syncNavTrigger, { passive: true });
 mark();
 
 // --- CONTACT FORM ---
