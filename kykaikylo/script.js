@@ -5,6 +5,13 @@ const L = [...document.querySelectorAll('.nav-links a')];
 const S = [...document.querySelectorAll('section')];
 let cur = 'about';
 
+const labels = {
+  about: 'about me',
+  works: 'my works',
+  experience: 'my experience',
+  contact: 'contact me'
+};
+
 function mark() {
   let id = 'about';
   S.forEach(s => {
@@ -12,25 +19,12 @@ function mark() {
   });
   if (innerHeight + scrollY >= document.body.scrollHeight - 4) id = 'contact';
   cur = id;
+
+  if (navTrigger) {
+    navTrigger.textContent = labels[cur] || 'profile';
+  }
   L.forEach(a => a.classList.toggle('on', a.dataset.s === cur));
 }
-
-if (navTrigger && navCenter) {
-  navTrigger.addEventListener('click', () => {
-    const isOpen = navCenter.classList.toggle('open');
-    navTrigger.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  document.addEventListener('click', e => {
-    if (!navCenter.contains(e.target)) {
-      navCenter.classList.remove('open');
-      navTrigger.setAttribute('aria-expanded', 'false');
-    }
-  });
-}
-
-addEventListener('scroll', mark, { passive: true });
-mark();
 
 // --- CONTACT FORM ---
 const form = document.querySelector('form.box');

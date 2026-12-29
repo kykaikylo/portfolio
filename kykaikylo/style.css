@@ -391,6 +391,24 @@ form label {
 .send:active {
   transform: translateY(0);
 }
+.nav-center {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: calc(340 * var(--u));
+}
+
+.nav-trigger {
+  color: #fff;
+  font-style: italic;
+  font-weight: 600;
+  font-size: max(13px, calc(10.5 * var(--u)));
+  padding: 4px 14px;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
 
 /* =========================================
    PROJECT MODAL
