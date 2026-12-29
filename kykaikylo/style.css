@@ -537,6 +537,37 @@ dialog.project-dialog[open]::backdrop {
   to { opacity: 1; }
 }
 
+@keyframes navLinkIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobileFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobileFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
 #about .a,
 #about .box.deco,
 #about .photo {
@@ -582,11 +613,12 @@ dialog.project-dialog[open]::backdrop {
 }
 
 /* =========================================
-   MOBILE
+   MOBILE (<= 700px)
 ========================================= */
 @media (max-width: 700px) {
   :root {
     --u: 1px;
+    --m: calc(min(100vw, 526px) / 526);
   }
 
   html,
@@ -599,10 +631,7 @@ dialog.project-dialog[open]::backdrop {
   }
 
   body {
-    border-left: 6px solid var(--ol);
-    border-right: 6px solid var(--ol);
-    border-top: 0;
-    border-bottom: 0;
+    border: 6px solid var(--ol);
   }
 
   .frame {
@@ -616,19 +645,19 @@ dialog.project-dialog[open]::backdrop {
     padding: 0 20px 36px;
   }
 
-  /* Pill navbar: brand centered, menu button shifted slightly left */
+  /* Pill navbar */
   header {
-    top: 14px;
+    top: calc(18 * var(--m));
     left: 0;
     right: 0;
-    padding: 0 12px;
+    padding: 0 calc(16 * var(--m));
   }
 
   .nav-glass {
     position: relative;
     width: 100% !important;
     max-width: 100%;
-    min-height: 42px;
+    min-height: calc(44 * var(--m));
     padding: 0 18px;
     display: flex;
     align-items: center;
@@ -642,7 +671,7 @@ dialog.project-dialog[open]::backdrop {
 
   .nav-brand {
     color: #fff;
-    font-size: 14px;
+    font-size: clamp(14px, calc(18 * var(--m)), 20px);
     font-weight: 700;
     transition: opacity 0.2s ease, transform 0.24s ease;
   }
@@ -660,6 +689,8 @@ dialog.project-dialog[open]::backdrop {
   .nav-trigger {
     position: relative;
     z-index: 2;
+    opacity: 1;
+    pointer-events: auto;
     font-style: normal;
     text-decoration: none;
     font-size: 16px;
@@ -667,22 +698,14 @@ dialog.project-dialog[open]::backdrop {
     transition: transform 0.22s ease, opacity 0.2s ease;
   }
 
-  /* keep the menu button visible after a tap */
-  .nav-glass .nav-center .nav-trigger {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
   .nav-trigger:active {
     transform: scale(0.9);
   }
 
-  /* Default mobile: hide inline nav links */
   .nav-glass:not(.menu-open) .nav-links {
     display: none;
   }
 
-  /* Open mobile state: hide brand, show the 3 links */
   .nav-glass.menu-open .nav-brand {
     opacity: 0;
     transform: translateX(-10px);
@@ -718,15 +741,17 @@ dialog.project-dialog[open]::backdrop {
     animation: navLinkIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .nav-glass.menu-open .nav-links a:nth-child(2) {
-    animation-delay: 0.05s;
+  .nav-glass.menu-open .nav-links a:nth-child(2) { animation-delay: 0.05s; }
+  .nav-glass.menu-open .nav-links a:nth-child(3) { animation-delay: 0.1s; }
+
+  /* Hide Experience on phones */
+  #experience,
+  #experience *,
+  .nav-links a[data-s="experience"] {
+    display: none !important;
   }
 
-  .nav-glass.menu-open .nav-links a:nth-child(3) {
-    animation-delay: 0.1s;
-  }
-
-  /* Sections */
+  /* Base section reset */
   section {
     width: 100% !important;
     height: auto !important;
@@ -736,16 +761,6 @@ dialog.project-dialog[open]::backdrop {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
-  }
-
-  #about {
-    padding-top: 76px;
-  }
-
-  #works,
-  #contact,
-  #connect {
-    align-items: center;
   }
 
   .a,
@@ -760,235 +775,111 @@ dialog.project-dialog[open]::backdrop {
     white-space: normal;
   }
 
-  /* readable text */
-  .a {
-    font-size: max(14px, calc(var(--f, 9) * 1px));
-  }
-
   .box.deco {
     display: none;
   }
 
-  /* Center the hero headings */
-  #about .kicker,
-  #about [data-role="kicker"],
-  #about h1.o,
-  #about .o.te {
-    width: 100% !important;
-    text-align: center !important;
-    align-self: center;
+  /* ABOUT ME */
+  #about {
+    align-items: flex-start;
+    padding-top: 76px;
+    padding-bottom: 32px;
+    gap: 0;
   }
 
   #about .kicker,
   #about [data-role="kicker"] {
-    display: flex;
+    order: 1;
+    width: auto !important;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 8px;
     font-size: 16px !important;
     font-weight: 800;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
   }
 
   #about h1.o {
-    font-size: clamp(44px, 14vw, 60px) !important;
-    line-height: 1;
+    order: 2;
+    width: 100% !important;
+    text-align: left !important;
+    font-size: clamp(48px, 15.5vw, 68px) !important;
+    font-weight: 300;
+    line-height: 0.92;
+    margin: 0;
   }
 
   #about .o.te {
-    font-size: clamp(44px, 14vw, 60px) !important;
-    line-height: 1;
-    margin-bottom: 10px;
+    order: 3;
+    width: 100% !important;
+    text-align: left !important;
+    font-size: clamp(48px, 15.5vw, 68px) !important;
+    font-weight: 700;
+    line-height: 0.92;
+    margin: 0 0 26px;
   }
 
-  /* Photo & card animations on phone */
   #about .photo,
   #about > img.box {
-    width: min(82%, 300px) !important;
+    order: 4;
+    display: block;
+    width: min(74%, 270px) !important;
     aspect-ratio: 174 / 207;
     object-fit: cover;
     align-self: center;
-    margin: 8px 0 6px 12px;
-    box-shadow: -12px 12px 0 var(--ol);
+    margin: 0 0 8px 6px;
+    box-shadow: -8px 8px 0 var(--ol);
     animation:
       mobileFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both,
       mobileFloat 4.2s ease-in-out 0.7s infinite;
   }
 
-  .card {
-    position: relative !important;
-    transition: transform 0.22s ease;
-  }
-
-  .card:active {
-    transform: scale(0.97);
-  }
-
-  #works .card {
-    width: min(76%, 260px) !important;
-    margin: 10px auto;
-  }
-
-  #works .card img {
-    width: 100% !important;
-    height: auto !important;
-    aspect-ratio: 103 / 122;
-    object-fit: cover;
-  }
-
-  #works .card i {
-    position: absolute !important;
-    left: -12px !important;
-    top: 14px !important;
-    width: 100% !important;
-    height: calc(100% - 26px) !important;
-    background: var(--ol);
-  }
-
-  .card b {
-    font-size: 14px;
-  }
-
-  .ic {
-    transition: transform 0.2s ease, color 0.2s ease;
-  }
-
-  .ic:active {
-    transform: translateX(4px);
-    color: var(--te);
-  }
-
-  /* 16px inputs stop iOS from zooming on focus */
-  .field {
-    height: 44px;
-    font-size: 16px;
-  }
-
-  textarea.field {
-    height: 120px;
-  }
-
-  form label {
-    font-size: 13px;
-  }
-
-  .send {
-    height: 44px;
-  }
-
-  dialog.project-dialog[open] {
-    padding: 24px 20px;
-  }
-
-  .dialog-body {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .dialog-body img {
-    max-width: 220px;
-    margin: 0 auto;
-  }
-}
-
-@keyframes navLinkIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes mobileFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes mobileFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-@media (max-width: 700px) {
-  /* Hide Experience on phones */
-  #experience,
-  #experience *,
-  .nav-links a[data-s="experience"] {
-    display: none !important;
-  }
-
-  /* CONNECT WITH ME (mobile) */
-  #contact {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    padding: 36px 0 48px;
-  }
-
-  #contact h2,
-  #contact .te {
-    width: 100% !important;
-    text-align: center !important;
-    font-size: 24px !important;
+  #about .handle,
+  #about a[href*="instagram"],
+  #about > .a:has(+ h2) {
+    order: 5;
+    width: min(74%, 270px) !important;
+    align-self: center;
+    margin: 0 0 18px 6px;
+    text-align: left !important;
+    font-size: 12px !important;
     font-weight: 700;
     color: var(--te);
-    line-height: 1.2;
   }
 
-  #contact p,
-  #contact .i {
+  #about h2 {
+    order: 6;
     width: 100% !important;
-    max-width: 310px !important;
-    text-align: center !important;
-    font-size: 14px !important;
-    line-height: 1.45;
+    text-align: left !important;
+    font-size: 22px !important;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  #about > .a:not(.kicker):not(.handle):not(h1):not(h2):not(a),
+  #about p,
+  #about .bio {
+    order: 7;
+    width: 100% !important;
+    text-align: left !important;
+    font-size: 16px !important;
+    line-height: 1.38;
     margin-bottom: 10px;
   }
 
-  #contact .ic {
-    width: min(100%, 280px) !important;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 18px;
-    font-size: 15px !important;
-    font-weight: 400;
+  #about a[href="#works"] {
+    order: 8;
+    width: auto !important;
+    text-align: left !important;
+    font-size: 13px !important;
+    font-weight: 700;
     color: #000;
-    white-space: nowrap;
-    padding: 2px 0;
   }
 
-  #contact .ic img {
-    width: 34px !important;
-    height: 34px !important;
-    flex: 0 0 34px;
-    border-radius: 50%;
-    mix-blend-mode: multiply;
-  }
-
-  /* Hide desktop contact form on mobile */
-  #contact form.box,
-  #contact #st {
-    display: none !important;
-  }
-
-  /* MY WORKS (mobile) */
+  /* MY WORKS */
   #works {
-    display: flex;
-    flex-direction: column;
     align-items: center;
     text-align: center;
     gap: 24px;
@@ -1011,7 +902,7 @@ dialog.project-dialog[open]::backdrop {
     width: 100% !important;
     max-width: 310px !important;
     text-align: center !important;
-    font-size: 14px !important;
+    font-size: 13px !important;
     line-height: 1.5;
   }
 
@@ -1023,6 +914,11 @@ dialog.project-dialog[open]::backdrop {
     width: min(72%, 230px) !important;
     margin: 6px auto;
     padding: 0;
+    transition: transform 0.22s ease;
+  }
+
+  #works .card:active {
+    transform: scale(0.97);
   }
 
   #works .card i {
@@ -1055,13 +951,12 @@ dialog.project-dialog[open]::backdrop {
     color: #000;
   }
 
-  /* Bottom note & "contact me ->" link */
   #works p,
   #works .more {
     width: 100% !important;
     max-width: 300px !important;
     text-align: center !important;
-    font-size: 14px !important;
+    font-size: 13px !important;
     font-style: italic;
     line-height: 1.55;
     margin-top: 4px;
@@ -1076,243 +971,94 @@ dialog.project-dialog[open]::backdrop {
     margin-top: -14px;
   }
 
-  /* ABOUT ME (mobile) */
-  #about {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-top: 76px;
-    padding-bottom: 32px;
-    gap: 0;
-  }
-
-  /* 1. "HI THERE" */
-  #about .kicker,
-  #about [data-role="kicker"] {
-    order: 1;
-    width: auto !important;
-    display: inline-flex;
+  /* CONNECT WITH ME */
+  #contact {
     align-items: center;
-    gap: 8px;
-    text-align: left !important;
-    font-size: 16px !important;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    margin-bottom: 2px;
+    gap: 14px;
+    padding: 36px 0 48px;
   }
-
-  /* 2. "lets think" + "creative" */
-  #about h1.o {
-    order: 2;
-    width: 100% !important;
-    text-align: left !important;
-    font-size: clamp(48px, 15.5vw, 68px) !important;
-    font-weight: 300;
-    line-height: 0.9;
-    margin: 0;
-  }
-
-  #about .o.te {
-    order: 3;
-    width: 100% !important;
-    text-align: left !important;
-    font-size: clamp(48px, 15.5vw, 68px) !important;
-    font-weight: 700;
-    line-height: 0.9;
-    margin: 0 0 28px;
-  }
-
-  /* 3. Portrait with offset olive block */
-  #about .photo,
-  #about > img.box {
-    order: 4;
-    display: block;
-    width: min(74%, 270px) !important;
-    aspect-ratio: 174 / 207;
-    object-fit: cover;
-    align-self: center;
-    margin: 0 0 8px 6px;
-    box-shadow: -8px 8px 0 var(--ol);
-    animation: mobileFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  /* 4. Handle under the photo */
-  #about .handle,
-  #about a[href*="instagram"],
-  #about > .a:has(+ h2) {
-    order: 5;
-    width: min(74%, 270px) !important;
-    align-self: center;
-    margin: 0 0 18px 6px;
-    text-align: left !important;
-    font-size: 14px !important;
-    font-weight: 700;
-    color: var(--te);
-  }
-
-  /* 5. Intro, bio, and "see my works" */
-  #about h2 {
-    order: 6;
-    width: 100% !important;
-    text-align: left !important;
-    font-size: 22px !important;
-    font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 8px;
-  }
-
-  #about p,
-  #about .bio {
-    order: 7;
-    width: 100% !important;
-    text-align: left !important;
-    font-size: 16px !important;
-    line-height: 1.38;
-    margin-bottom: 10px;
-  }
-
-  #about a[href="#works"] {
-    order: 8;
-    width: auto !important;
-    text-align: left !important;
-    font-size: 14px !important;
-    font-weight: 700;
-    color: #000;
-  }
-}
-
-/* =========================================
-   MATCH MOCKUP (mobile)
-   --m = 1px of the 526px-wide mockup
-========================================= */
-@media (max-width: 700px) {
-  :root { --m: calc(min(100vw, 526px) / 526); }
-
-  body {
-    border-top: 6px solid var(--ol);
-    border-bottom: 6px solid var(--ol);
-  }
-
-  /* Nav */
-  header { top: calc(23 * var(--m)); padding: 0 calc(19 * var(--m)); }
-  .nav-glass { min-height: calc(51 * var(--m)); }
-  .nav-brand { font-size: calc(20 * var(--m)); }
-
-  /* About */
-  #about { padding-top: calc(100 * var(--m)); }
-
-  #about .kicker,
-  #about [data-role="kicker"] { font-size: calc(29 * var(--m)) !important; }
-
-  #about h1.o,
-  #about .o.te {
-    font-size: calc(96 * var(--m)) !important;
-    line-height: 0.72;
-    white-space: nowrap;
-  }
-  #about h1.o { margin-top: calc(10 * var(--m)); }
-  #about .o.te { margin-bottom: calc(52 * var(--m)); }
-
-  #about .photo,
-  #about > img.box {
-    width: calc(344 * var(--m)) !important;
-    aspect-ratio: 344 / 417;
-    margin: 0;
-    box-shadow: calc(-16 * var(--m)) calc(18 * var(--m)) 0 calc(-10 * var(--m)) var(--ol);
-  }
-
-  #about .handle,
-  #about a[href*="instagram"],
-  #about > .a:has(+ h2) {
-    width: calc(344 * var(--m)) !important;
-    margin: calc(10 * var(--m)) 0 calc(38 * var(--m));
-    font-size: max(11px, calc(14 * var(--m))) !important;
-  }
-
-  #about h2 { font-size: calc(29 * var(--m)) !important; }
-
-  #about p,
-  #about .bio {
-    font-size: calc(21 * var(--m)) !important;
-    line-height: 1.48;
-    letter-spacing: 0.03em;
-  }
-
-  #about a[href="#works"] { font-size: max(11px, calc(14 * var(--m))) !important; }
-
-  /* My works */
-  #works { gap: calc(56 * var(--m)); }
-
-  #works h2,
-  #works .te {
-    font-size: calc(28 * var(--m)) !important;
-    margin-bottom: calc(-48 * var(--m));
-  }
-
-  #works .subtitle,
-  #works > .i {
-    max-width: calc(420 * var(--m)) !important;
-    font-size: max(11px, calc(14 * var(--m))) !important;
-    line-height: 1.9;
-  }
-
-  #works .card {
-    width: calc(218 * var(--m)) !important;
-    margin: 0 auto;
-  }
-
-  #works .card i {
-    left: calc(-12 * var(--m)) !important;
-    top: calc(47 * var(--m)) !important;
-    width: calc(215 * var(--m)) !important;
-    height: calc(224 * var(--m)) !important;
-  }
-
-  #works .card b {
-    margin: calc(24 * var(--m)) 0 0 calc(-11 * var(--m));
-    font-size: calc(21 * var(--m)) !important;
-  }
-
-  #works p,
-  #works .more {
-    max-width: calc(400 * var(--m)) !important;
-    font-size: max(11px, calc(14 * var(--m))) !important;
-    line-height: 1.9;
-    margin-top: calc(-8 * var(--m));
-  }
-
-  #works a[href="#contact"] {
-    font-size: calc(17 * var(--m)) !important;
-    font-style: italic;
-    margin-top: calc(-50 * var(--m));
-  }
-
-  /* Connect with me */
-  #contact { gap: calc(16 * var(--m)); }
 
   #contact h2,
-  #contact .te { font-size: calc(26 * var(--m)) !important; }
+  #contact .te {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 24px !important;
+    font-weight: 700;
+    color: var(--te);
+    line-height: 1.2;
+  }
 
   #contact p,
   #contact .i {
-    max-width: calc(490 * var(--m)) !important;
-    font-size: max(11px, calc(14 * var(--m))) !important;
-    line-height: 1.9;
-    margin-bottom: calc(14 * var(--m));
+    width: 100% !important;
+    max-width: 310px !important;
+    text-align: center !important;
+    font-size: 13px !important;
+    line-height: 1.45;
+    margin-bottom: 10px;
   }
 
   #contact .ic {
-    align-self: flex-start;
-    width: auto !important;
-    margin-left: calc(67 * var(--m) - 26px);
-    gap: calc(27 * var(--m));
-    padding: 0;
-    font-size: calc(21 * var(--m)) !important;
+    width: min(100%, 280px) !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    font-size: 15px !important;
+    font-weight: 400;
+    color: #000;
+    white-space: nowrap;
+    padding: 2px 0;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  #contact .ic:active {
+    transform: translateX(4px);
+    color: var(--te);
   }
 
   #contact .ic img {
-    width: calc(40 * var(--m)) !important;
-    height: calc(40 * var(--m)) !important;
-    flex-basis: calc(40 * var(--m));
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+  }
+
+  #contact form.box,
+  #contact #st {
+    display: none !important;
+  }
+
+  /* Form & modal on mobile */
+  .field {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  textarea.field {
+    height: 120px;
+  }
+
+  form label {
+    font-size: 13px;
+  }
+
+  .send {
+    height: 44px;
+  }
+
+  dialog.project-dialog[open] {
+    padding: 24px 20px;
+  }
+
+  .dialog-body {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .dialog-body img {
+    max-width: 220px;
+    margin: 0 auto;
   }
 }
