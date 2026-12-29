@@ -922,14 +922,14 @@ dialog.project-dialog[open]::backdrop {
 }
 
 @media (max-width: 700px) {
+  /* Hide Experience on phones */
   #experience,
   #experience *,
   .nav-links a[data-s="experience"] {
     display: none !important;
   }
-}
 
-/* CONNECT WITH ME (mobile) */
+  /* CONNECT WITH ME (mobile) */
   #contact {
     display: flex;
     flex-direction: column;
@@ -953,7 +953,7 @@ dialog.project-dialog[open]::backdrop {
     width: 100% !important;
     max-width: 310px !important;
     text-align: center !important;
-    font-size: 12px !important;
+    font-size: 14px !important;
     line-height: 1.45;
     margin-bottom: 10px;
   }
@@ -1011,7 +1011,7 @@ dialog.project-dialog[open]::backdrop {
     width: 100% !important;
     max-width: 310px !important;
     text-align: center !important;
-    font-size: 11px !important;
+    font-size: 14px !important;
     line-height: 1.5;
   }
 
@@ -1061,7 +1061,7 @@ dialog.project-dialog[open]::backdrop {
     width: 100% !important;
     max-width: 300px !important;
     text-align: center !important;
-    font-size: 11px !important;
+    font-size: 14px !important;
     font-style: italic;
     line-height: 1.55;
     margin-top: 4px;
@@ -1070,13 +1070,13 @@ dialog.project-dialog[open]::backdrop {
   #works a[href="#contact"] {
     width: 100% !important;
     text-align: center !important;
-    font-size: 12.5px !important;
+    font-size: 14px !important;
     font-weight: 700;
     color: #000;
     margin-top: -14px;
   }
 
-/* ABOUT ME (mobile) */
+  /* ABOUT ME (mobile) */
   #about {
     display: flex;
     flex-direction: column;
@@ -1086,7 +1086,7 @@ dialog.project-dialog[open]::backdrop {
     gap: 0;
   }
 
-  /* 1. "HI THERE ————" (left-aligned) */
+  /* 1. "HI THERE" */
   #about .kicker,
   #about [data-role="kicker"] {
     order: 1;
@@ -1101,7 +1101,7 @@ dialog.project-dialog[open]::backdrop {
     margin-bottom: 2px;
   }
 
-  /* 2. "lets think" + "creative" stacked tightly, left-aligned */
+  /* 2. "lets think" + "creative" */
   #about h1.o {
     order: 2;
     width: 100% !important;
@@ -1122,7 +1122,7 @@ dialog.project-dialog[open]::backdrop {
     margin: 0 0 28px;
   }
 
-  /* 3. Centered portrait with offset olive block */
+  /* 3. Portrait with offset olive block */
   #about .photo,
   #about > img.box {
     order: 4;
@@ -1136,7 +1136,7 @@ dialog.project-dialog[open]::backdrop {
     animation: mobileFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  /* 4. "@kykaikylo" aligned under the photo's left edge */
+  /* 4. Handle under the photo */
   #about .handle,
   #about a[href*="instagram"],
   #about > .a:has(+ h2) {
@@ -1145,12 +1145,12 @@ dialog.project-dialog[open]::backdrop {
     align-self: center;
     margin: 0 0 18px 6px;
     text-align: left !important;
-    font-size: 11px !important;
+    font-size: 14px !important;
     font-weight: 700;
     color: var(--te);
   }
 
-  /* 5. "i'm ky", bio, and "see my works ->" */
+  /* 5. Intro, bio, and "see my works" */
   #about h2 {
     order: 6;
     width: 100% !important;
@@ -1175,7 +1175,8 @@ dialog.project-dialog[open]::backdrop {
     order: 8;
     width: auto !important;
     text-align: left !important;
-    font-size: 11.5px !important;
+    font-size: 14px !important;
     font-weight: 700;
     color: #000;
   }
+}
