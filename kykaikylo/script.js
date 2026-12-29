@@ -52,7 +52,7 @@ const projects = {
     note: "Ranked 5th out of 10 finalist",
     tags: ["Pixel Art", "Godot", "Game Dev"]
   },
-  "Kalye: Traditional Filipino Street Games": {
+  "Kalye Traditional Filipino Street Games": {
     title: "Kalye: Traditional Filipino Street Games",
     desc: "Kalye: Traditional Filipino Street Games is a 3D multiplayer game developed in Unity, featuring interactive environments and real-time multiplayer gameplay featuring traditional Filipino Street Games. It is developed as an entry for the DOST National Science, Technology, and Innovation Week.",
     note: "",
